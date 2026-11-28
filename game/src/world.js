@@ -70,17 +70,17 @@ export function createWorld(rng) {
     const top = surface[x];
     for (let y = top + 6; y < height; y += 1) {
       if (get(x, y) !== STONE) continue;
-      const r = rng();
-      if (r < 0.05) {
+      // The crystal roll comes first: coal's wider roll would otherwise swallow it whole.
+      if (y > top + 4 && y < top + 10 && rng() < 0.022) {
+        // Ember crystals sit just deep enough to be a gamble: reach them before the lava does.
+        set(x, y, CRYSTAL);
+      } else if (rng() < 0.05) {
         const n = 2 + Math.floor(rng() * 4);
         for (let i = 0; i < n; i += 1) {
           const ox = x + Math.floor(rng() * 3) - 1;
           const oy = y + Math.floor(rng() * 3) - 1;
           if (get(ox, oy) === STONE) set(ox, oy, COAL);
         }
-      } else if (r < 0.022 && y > top + 4 && y < top + 10) {
-        // Ember crystals sit just deep enough to be a gamble: reach them before the lava does.
-        set(x, y, CRYSTAL);
       }
     }
   }

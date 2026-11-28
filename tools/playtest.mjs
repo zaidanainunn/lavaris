@@ -171,7 +171,60 @@ async function main() {
   check('the new build is a silhouette block', placed.placed === 1, `placed ${placed.placed}`);
   check('placing scores', placed.score > dug.score, `${dug.score} -> ${placed.score}`);
 
-  await cdp.eval('window.__lavaris.game.crystals = 1');
+  // Freeze: mine a real ember crystal out of a fresh seed, never inject one. The crystal band
+  // sits a few rows under the surface, so dig a short shaft with real clicks until it is in reach.
+  await cdp.eval('window.__lavaris.game.reset(20261128)');
+  await sleep(300);
+  const crystal = await cdp.eval(`(() => {
+    const g = window.__lavaris.game, w = g.world;
+    let count = 0, pick = null;
+    for (let y = 0; y < w.height; y += 1) {
+      for (let x = 0; x < w.width; x += 1) {
+        if (w.get(x, y) !== 7) continue;
+        count += 1;
+        const depth = y - w.surfaceAt(x), away = Math.abs(x - w.spawnX);
+        if (!pick || depth < pick.depth || (depth === pick.depth && away < pick.away)) pick = { x, y, depth, away };
+      }
+    }
+    return { count, pick };
+  })()`);
+  check('the seeded world generates ember crystals', crystal.count > 0 && crystal.pick !== null, `${crystal.count} crystals`);
+
+  let gem = { type: 0, crystals: 0 };
+  if (crystal.pick) {
+    const { x: gx, y: gy } = crystal.pick;
+    await cdp.eval(`(() => {
+      const g = window.__lavaris.game, p = g.player, top = g.world.surfaceAt(${gx});
+      p.x = ${gx} + 0.5 - p.w / 2; p.y = top - p.h - 0.02; p.vx = 0; p.vy = 0;
+    })()`);
+    await sleep(400);
+    for (let i = 0; i < 6; i += 1) {
+      const near = await cdp.eval(`(() => {
+        const p = window.__lavaris.game.player;
+        return Math.hypot(${gx} + 0.5 - (p.x + p.w / 2), ${gy} + 0.5 - (p.y + p.h / 2)) <= 4.6;
+      })()`);
+      if (near) break;
+      const shaft = await cdp.eval(`(() => {
+        const g = window.__lavaris.game, p = g.player, c = g.camera;
+        const tx = Math.floor(p.x + p.w / 2), ty = Math.floor(p.y + p.h);
+        return { type: g.world.get(tx, ty), sx: (tx - c.x) * 24 + 12, sy: (ty - c.y) * 24 + 12 };
+      })()`);
+      if (shaft.type === 0) break;
+      await click(shaft.sx, shaft.sy);
+      await sleep(220);
+    }
+    gem = await cdp.eval(`(() => {
+      const g = window.__lavaris.game, c = g.camera;
+      return { type: g.world.get(${gx}, ${gy}), crystals: g.crystals,
+        sx: (${gx} - c.x) * 24 + 12, sy: (${gy} - c.y) * 24 + 12 };
+    })()`);
+    await click(gem.sx, gem.sy);
+    await sleep(250);
+  }
+  const mined = await cdp.eval(`(() => { const g = window.__lavaris.game; return { crystals: g.crystals,
+    tile: ${crystal.pick ? `g.world.get(${crystal.pick.x}, ${crystal.pick.y})` : '1'} }; })()`);
+  check('left click mines an ember crystal', gem.type === 7 && mined.tile === 0 && mined.crystals === gem.crystals + 1, `crystals ${gem.crystals} -> ${mined.crystals}`);
+
   await key('KeyE', 'e', 69);
   await sleep(200);
   const frozen = await state();

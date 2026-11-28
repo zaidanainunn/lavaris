@@ -9,7 +9,7 @@ import { createAudio } from './audio.js';
 import { createGame, MODE_LOST, MODE_PAUSED, MODE_PLAY, MODE_TITLE } from './game.js';
 import { createInput } from './input.js';
 import { createRenderer } from './render.js';
-import { stageDebugTower, stageShot } from './shots.js';
+import { stageShot } from './shots.js';
 
 const MAX_FRAME = 0.25;
 
@@ -108,10 +108,6 @@ function runGame() {
     if (game.mode === MODE_TITLE && input.wasPressed('Space')) startRun();
     if (game.mode === MODE_PAUSED && input.wasPressed('KeyR')) startRun();
     if (game.mode === MODE_PLAY && input.wasPressed('KeyE')) game.freezeLava();
-    if (game.mode === MODE_PLAY && input.wasPressed('KeyC')) {
-      stageDebugTower(game);
-      game.say('DEBUG  \u00b7  TOWER + LAVA STAGED', 3);
-    }
     if (game.mode === MODE_PLAY) {
       if (input.wasPressed('Digit1')) game.selected = 0;
       else if (input.wasPressed('Digit2')) game.selected = 1;
