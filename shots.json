@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&seed=20261128", "note": "one staged tower, the lava line under it, the height meter at 11 m" },
+  { "name": "2-save.jpg", "query": "?shot=save&seed=20261128", "note": "the block just placed under the player, lava one row below the tower" },
+  { "name": "3-title.jpg", "query": "?shot=title&seed=20261128", "note": "title screen: name, tagline, the lava rule, controls, best" },
+  { "name": "4-over.jpg", "query": "?shot=over&seed=20261128", "note": "game over: final score, best height, rebuild button" }
+]

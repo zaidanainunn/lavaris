@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LAVARIS: a voxel island sandbox where breaking a block raises the lava and placing one lowers it. Build up to the Sky Shrine, or burn.">
+<meta name="color-scheme" content="dark">
+<title>LAVARIS — build up or burn</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0b0612;
+  }
+  body {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(120% 90% at 50% 100%, #4c2453 0%, #241339 45%, #0d0819 100%);
+  }
+  #game {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    touch-action: none;
+    cursor: crosshair;
+    background: transparent;
+    outline: none;
+  }
+  #fallback {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #f0e8ff;
+    font: 600 18px "Trebuchet MS", system-ui, sans-serif;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="LAVARIS: a voxel island where breaking a block raises the lava and placing one lowers it. Mine, build up toward the Sky Shrine, and keep out of the lava."></canvas>
+<noscript><div id="fallback">LAVARIS needs JavaScript to run.</div></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
