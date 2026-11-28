@@ -1,5 +1,7 @@
 // The rules of LAVARIS. One object holds the island, the player, the single lava line and the
 // run's score. Breaking lifts the line, placing sinks it, and everything below it is deadly.
+// Two guards keep the twist honest: a block may only be placed against something already there,
+// and a tile pays its placement score once a run, so dig-and-replace cannot farm points.
 import {
   BREAK_RISE,
   FREEZE_SECONDS,

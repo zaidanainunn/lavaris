@@ -1,5 +1,7 @@
 // Keyboard and mouse, read once per frame. Clicks stay in canvas pixels; the caller maps them to
 // blocks with the camera's screenToTile.
+// A click is queued rather than acted on inside the listener, so every action lands on the same
+// frame as the input that caused it and a single click can never be read twice.
 import { VIEW } from './config.js';
 
 const SWALLOW = new Set([

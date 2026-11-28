@@ -1,6 +1,8 @@
 // Screenshot rig (development only, never shipped in game/): serves game/, drives Chrome through
 // the DevTools protocol, waits for the game's own staged scene (?shot=...&seed=...), captures a
 // JPEG, and reports console errors plus every request the page made (must all be local).
+// It never edits a frame: the bytes it writes are exactly what Chrome captured, and a console
+// error or any request off the local server counts as a failure, not a warning.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';

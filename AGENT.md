@@ -30,7 +30,8 @@ hours.
 
 Pocket Quarry, a plain, complete 2D canvas block sandbox: dig down for six gems, place blocks, and sand falls when
 nothing holds it up. It is here to show the layout and the hand-in, not to win: its dossier is one of the judge's
-fixed house games, so handed in unchanged it plays as that game.
+fixed house games, so handed in unchanged it plays as that game. This repository has since grown into LAVARIS, an
+entry built on that same layout, so read the notes below as the shape to keep rather than as the game in hand.
 
 - `game/`: the game as static files, `index.html` and its ES modules, no library and no network request.
   `?shot=start|play|end&seed=N` stages a screenshot scene and sets `window.__shotReady`.

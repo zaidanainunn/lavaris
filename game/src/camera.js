@@ -1,5 +1,7 @@
 // The camera follows the build, clamped to the island. screenToTile is the one function that
 // turns a mouse click into a block coordinate.
+// The clamp uses the same tile maths as the world, so the frame never shows past the island's
+// edge, and a click can never land on a block that is not there.
 import { TILE, VIEW, WORLD } from './config.js';
 
 export function createCamera() {

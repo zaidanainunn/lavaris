@@ -1,6 +1,8 @@
 // Headless play test (development only): drives the real page with real mouse and key events and
 // checks the game's own state through window.__lavaris. Verifies the loop: start, walk, mine
 // (lava up), place (lava down), freeze, death, restart.
+// Every check reads that state, never a screenshot, so a failure names the rule that broke and
+// the numbers it broke on.
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';

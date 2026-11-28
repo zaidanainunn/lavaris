@@ -1,6 +1,8 @@
 // The staged scenes behind ?shot=cover|save|title|over, and the C debug key. Each one starts from
 // the fixed seed and builds the scene out of the game's own blocks, lava line and player, so the
 // screenshots are real renders of the same rules the game plays by.
+// Nothing here is reachable from the title screen or from play: the import runs only when the
+// page is opened with ?shot=.
 import { TILE } from './config.js';
 import { MODE_PLAY, MODE_TITLE } from './game.js';
 import { AIR, DIRT, STONE } from './world.js';

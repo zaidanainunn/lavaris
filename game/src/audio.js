@@ -1,4 +1,6 @@
 // Every sound is a few oscillators made in code. No audio files, no samples, no library.
+// Each cue is a short gain envelope on one or two oscillators, scheduled on the audio clock so
+// a multi-note sting stays in time even when the frame rate dips.
 
 export function createAudio() {
   let ctx = null;

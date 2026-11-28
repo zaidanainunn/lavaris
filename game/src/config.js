@@ -1,5 +1,7 @@
 // Every number and colour the game leans on lives here, so the twist can be tuned in one place.
 // The twist: lava is one horizontal line. Breaking a block lifts it, placing a block sinks it.
+// Tuning note: the line's own creep (RISE_PER_SEC) is what makes standing still fatal, while one
+// break or one place moves it roughly fifteen times as far, so every click is a real decision.
 
 export const TILE = 24;
 export const STEP = 1 / 60;

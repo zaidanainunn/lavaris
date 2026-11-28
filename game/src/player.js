@@ -1,5 +1,7 @@
 // The player: a small voxel body with plain AABB physics. It is drawn as a silhouette, but it
 // moves like a platformer and dies the moment its feet cross the lava line.
+// Collision is resolved one axis at a time, horizontal then vertical, and the ground flag is
+// rebuilt from that vertical pass so a jump never keeps the speed of a walk.
 import { GRAVITY, JUMP_SPEED, MOVE_SPEED, PLAYER_H, PLAYER_W } from './config.js';
 import { isSolid } from './world.js';
 

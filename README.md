@@ -24,6 +24,8 @@ node serve.ts            # http://localhost:8080
 ```
 
 No build step, no network requests, no external assets: plain Canvas 2D and ES modules.
+`?seed=N` replays a different island, and `?shot=cover|save|title|over` stages one of the scenes
+the screenshots were taken from.
 
 | Control | Action |
 | --- | --- |

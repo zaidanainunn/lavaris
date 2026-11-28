@@ -3,6 +3,8 @@
 //
 // ?seed=N picks a world (the default seed is fixed). ?shot=cover|save|title|over stages a scene,
 // paints it three times and sets window.__shotReady for the screenshot rig.
+// The fixed step is what keeps the lava's creep and the player's jump identical on every machine;
+// a slow frame advances the same run in more steps, never in bigger ones.
 import { BEST_KEY, SEED, STEP } from './config.js';
 import { screenToTile } from './camera.js';
 import { createAudio } from './audio.js';

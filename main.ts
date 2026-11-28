@@ -10,6 +10,8 @@
 //   MAKEFUN_OUTPUT_DIR=out node main.ts
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// The dossier is written from the copied tree, not from the repository, so the bytes the grader
+// rebuilds in /output are the same bytes this program wrote there.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -1,5 +1,7 @@
 // All the drawing. Canvas 2D only: a dusk sky, parallax hills and clouds, beveled voxel tiles,
 // the player's build as one dark silhouette rimmed by the lava, the lava line itself, and the HUD.
+// The sections run in the order draw() paints them: sky and depth, blocks, lava, actors, HUD,
+// then the full-screen modes, so reading down the file is reading the frame.
 import { FONT_DISPLAY, FONT_MONO, MILESTONE_STEP, PALETTE, SCORE_MILESTONE, TILE, VIEW } from './config.js';
 import { screenToTile } from './camera.js';
 import { AIR, COAL, CRYSTAL, DIRT, GRASS, LEAF, SHRINE, STONE, WOOD } from './world.js';

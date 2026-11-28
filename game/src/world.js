@@ -1,6 +1,8 @@
 // The island: one seeded heightmap, grass over dirt over stone, coal and ember-crystal veins,
 // a handful of trees, and the Sky Shrine floating far above the ground. Blocks are a flat
 // Uint8Array; nothing about the lava lives here, because lava is a rule, not a fluid.
+// Ore is cut before the trees go in, and a tree only ever fills empty cells, so no canopy hides
+// the ground the player will want to dig.
 import { WORLD } from './config.js';
 
 export const AIR = 0;
