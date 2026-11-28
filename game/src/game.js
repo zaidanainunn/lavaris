@@ -54,6 +54,8 @@ export function createGame() {
     messageTime: 0,
     deathReason: '',
     placed: new Set(),
+    // Tiles that already paid their placement score this run, so place-dig-repeat cannot farm it.
+    scored: new Set(),
     embers: [],
     floaters: [],
     slots: BLOCK_SLOTS.map((s) => ({ ...s, count: 0 })),
@@ -80,6 +82,7 @@ export function createGame() {
     game.messageTime = 0;
     game.deathReason = '';
     game.placed.clear();
+    game.scored.clear();
     game.embers.length = 0;
     game.floaters.length = 0;
     game.slots[0].count = 16;
@@ -183,7 +186,9 @@ export function createGame() {
     game.world.set(tx, ty, slot.tile);
     game.placed.add(keyOf(tx, ty));
     game.lavaY = Math.min(WORLD.height, game.lavaY + PLACE_DROP);
-    if (ty + 1 <= game.lavaY) {
+    const key = keyOf(tx, ty);
+    if (ty + 1 <= game.lavaY && !game.scored.has(key)) {
+      game.scored.add(key);
       game.blocksPlaced += 1;
       game.addScore(SCORE_PLACE, tx, ty, `+${SCORE_PLACE}`);
     }
@@ -265,8 +270,6 @@ export function createGame() {
 
   game.step = (dt, input) => {
     game.tick += dt;
-    const frozen = game.freeze > 0;
-    if (game.freeze > 0) game.freeze = Math.max(0, game.freeze - dt);
 
     if (game.mode !== MODE_PLAY) {
       if (game.mode === MODE_TITLE) updateEmbers(dt);
@@ -275,6 +278,8 @@ export function createGame() {
       return;
     }
 
+    const frozen = game.freeze > 0;
+    if (game.freeze > 0) game.freeze = Math.max(0, game.freeze - dt);
     game.time += dt;
     if (!frozen) game.lavaY -= RISE_PER_SEC * dt;
 

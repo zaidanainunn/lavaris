@@ -171,6 +171,28 @@ async function main() {
   check('the new build is a silhouette block', placed.placed === 1, `placed ${placed.placed}`);
   check('placing scores', placed.score > dug.score, `${dug.score} -> ${placed.score}`);
 
+  // Anti-farm: dig that same block and put it straight back on the exact tile it came from.
+  // The first placement paid +10; the repeat must pay nothing and not count as a new block.
+  const beforeFarm = await cdp.eval(`(() => { const g = window.__lavaris.game, c = g.camera;
+    return { score: g.score, placed: g.blocksPlaced,
+      sx: (${spot.tx} - c.x) * 24 + 12, sy: (${spot.ty} - c.y) * 24 + 12 }; })()`);
+  await click(beforeFarm.sx, beforeFarm.sy);
+  await sleep(250);
+  const emptied = await cdp.eval(`window.__lavaris.game.world.get(${spot.tx}, ${spot.ty})`);
+  const retrySpot = await cdp.eval(`(() => { const g = window.__lavaris.game, c = g.camera;
+    return { sx: (${spot.tx} - c.x) * 24 + 12, sy: (${spot.ty} - c.y) * 24 + 12 }; })()`);
+  await click(retrySpot.sx, retrySpot.sy, 'right');
+  await sleep(250);
+  const refilled = await cdp.eval(`(() => { const g = window.__lavaris.game;
+    return { tile: g.world.get(${spot.tx}, ${spot.ty}), score: g.score, placed: g.blocksPlaced }; })()`);
+  check('digging clears the placed block', emptied === 0, `tile -> ${emptied}`);
+  check(
+    'place-dig-replace on one tile pays the score only once',
+    refilled.tile !== 0 && refilled.score === beforeFarm.score,
+    `tile ${refilled.tile}, score ${beforeFarm.score} -> ${refilled.score}`,
+  );
+  check('place-dig-replace on one tile counts one block', refilled.placed === beforeFarm.placed, `blocks ${beforeFarm.placed} -> ${refilled.placed}`);
+
   // Freeze: mine a real ember crystal out of a fresh seed, never inject one. The crystal band
   // sits a few rows under the surface, so dig a short shaft with real clicks until it is in reach.
   await cdp.eval('window.__lavaris.game.reset(20261128)');
@@ -229,6 +251,20 @@ async function main() {
   await sleep(200);
   const frozen = await state();
   check('E spends an ember crystal and freezes the lava', frozen.crystals === 0 && frozen.freeze > 9, `crystals ${frozen.crystals}, freeze ${frozen.freeze.toFixed(1)}`);
+
+  // The frame loop calls step() in every mode, so a paused run must not thaw the freeze.
+  await key('Escape', 'Escape', 27);
+  await sleep(150);
+  const pausedStart = await state();
+  await sleep(900);
+  const pausedEnd = await state();
+  check(
+    'a paused run does not burn the freeze',
+    pausedEnd.mode === 2 && pausedEnd.freeze >= pausedStart.freeze - 0.05,
+    `freeze ${pausedStart.freeze.toFixed(2)} -> ${pausedEnd.freeze.toFixed(2)}`,
+  );
+  await key('Escape', 'Escape', 27);
+  await sleep(150);
 
   await cdp.eval('window.__lavaris.game.player.y = window.__lavaris.game.lavaY - 0.1');
   await sleep(250);
